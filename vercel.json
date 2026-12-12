@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node scripts/auth.test.cjs && node scripts/firestore.test.cjs && node scripts/build-vercel.cjs",
+  "buildCommand": "node scripts/auth.test.cjs && node scripts/firestore.test.cjs && node scripts/theme.test.cjs && node scripts/build-vercel.cjs",
   "outputDirectory": "dist"
 }
