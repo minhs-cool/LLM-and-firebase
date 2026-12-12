@@ -2,6 +2,11 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { setup } = require('./app-test-helpers.cjs');
 
+// Temporary check: remove after confirming the CI gate blocks this pull request.
+test('CI gate verification: intentional failure', () => {
+  assert.fail('Intentional failure to verify branch and deployment protection.');
+});
+
 test('startup waits for auth; signed-out and restored sessions expose exactly one screen', () => {
   const app = setup();
   const visible = () => ['auth-loading', 'login-overlay', 'app-shell'].filter(id => !app.elements.get('#' + id).hidden);
