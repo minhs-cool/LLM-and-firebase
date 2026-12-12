@@ -36,6 +36,9 @@ jobs:
       - name: Test Firestore behavior
         run: node scripts/firestore.test.cjs
 
+      - name: Test theme behavior
+        run: node scripts/theme.test.cjs
+
       - name: Test deployment build
         run: node scripts/build-vercel.cjs
         env:
@@ -46,5 +49,6 @@ jobs:
           test -s dist/index.html
           test -s dist/styles.css
           test -s dist/script.js
+          test -s dist/theme.js
           test -s dist/config.js
           test ! -e dist/.env

@@ -1,5 +1,7 @@
 # AI Study App
 
+Use the circular sun/moon button on the sign-in screen or in the app header to switch between light and dark mode. The app initially follows the device theme and remembers a manual choice in local storage. If browser storage is blocked, switching still works for the current page.
+
 Copy `.env.example` to `.env` and replace `your-key-here` with your OpenRouter API key. Run `node scripts/generate-config.js` before opening `index.html` locally. Both `.env` and the generated `config.js` are excluded from Git. This app is for local testing only because its browser-loaded API key is visible to users.
 
 Serve the project over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Firebase module imports and Google sign-in require HTTP rather than opening the HTML file directly.
@@ -29,3 +31,5 @@ GitHub Actions runs `.github/workflows/ci.yml` on pushes to `main`, pull request
 After the first successful GitHub Actions run, protect `main` in GitHub Settings > Branches: require pull requests, require the `Test and build` status check, require branches to be up to date, and prevent bypassing the rules. Future changes should use a feature branch and pull request. Vercel's Git integration deploys previews and production independently of Actions; the tests in its build command enforce the deployment gate.
 
 These tests use mocked services. They do not verify live Google sign-in, deployed Firestore rules, or real OpenRouter responses.
+
+Theme regression checks run with `node scripts/theme.test.cjs` in both GitHub Actions and Vercel builds. They cover device preference, saved choices, both toggle controls, and blocked storage.

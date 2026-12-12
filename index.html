@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Study App</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
     <script src="config.js" defer></script>
     <script type="module" src="script.js"></script>
@@ -16,6 +17,7 @@
 
     <div id="login-overlay" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
       <div class="login-card">
+        <button class="theme-toggle login-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span></button>
         <h2 id="login-title" class="login-title">Welcome to AI Study App</h2>
         <p class="login-text">Sign in to use your study assistant.</p>
         <p id="login-error" class="login-error" role="alert" hidden></p>
@@ -28,6 +30,7 @@
     <header id="app-header" class="app-header">
       <h1 id="app-title" class="app-title">AI Study App</h1>
       <div id="auth-controls" class="auth-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span></button>
         <span id="user-name" class="user-name"></span>
         <button id="auth-toggle-button" class="auth-toggle-button" type="button">Log Out</button>
       </div>

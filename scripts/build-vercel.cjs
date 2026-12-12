@@ -11,7 +11,7 @@ if (!apiKey) {
 
 fs.mkdirSync(output, { recursive: true });
 
-for (const file of ["index.html", "styles.css", "script.js"]) {
+for (const file of ["index.html", "styles.css", "script.js", "theme.js"]) {
   fs.copyFileSync(
     path.join(root, file),
     path.join(output, file)
