@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// AI Study App - Cloud Firestore security rules
+// Paste into: Firebase Console > Firestore Database > Rules > Publish
+// Applies to the "(default)" database. See firestore-plan.md, section 4.
+//
+// Data model (collection "study-notes", auto-generated document IDs):
+//   query     string     the question that was sent to the AI
+//   response  string     the AI answer
+//   createdAt timestamp  must equal the server time (serverTimestamp())
+//   createdBy string     must equal the signed-in user's UID
+//
+// The app queries:  where("createdBy", "==", currentUser.uid)
+// which is exactly what the "get, list" rule below requires.
+//
+// NOTE: the size limits below must stay in sync with MAX_QUERY_LENGTH (20000)
+// and MAX_RESPONSE_LENGTH (50000) in script.js.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // The EXISTING document belongs to the caller.
+    function isOwner() {
+      return isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    // Exactly these four fields, no more and no fewer.
+    function hasExactFields(data) {
+      return data.keys().hasOnly(['query', 'response', 'createdAt', 'createdBy'])
+        && data.keys().hasAll(['query', 'response', 'createdAt', 'createdBy']);
+    }
+
+    // Types and sizes of the incoming data.
+    function hasValidContent(data) {
+      return data['query'] is string
+        && data['query'].size() > 0
+        && data['query'].size() <= 20000
+        && data['response'] is string
+        && data['response'].size() > 0
+        && data['response'].size() <= 50000
+        && data['createdAt'] is timestamp
+        && data['createdBy'] is string;
+    }
+
+    match /study-notes/{noteId} {
+
+      // CREATE: signed in, own UID only, exact fields, server timestamp only.
+      allow create: if isSignedIn()
+        && hasExactFields(request.resource.data)
+        && hasValidContent(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      // READ: owner only. Queries must filter by createdBy == their own UID.
+      allow get, list: if isOwner();
+
+      // UPDATE: owner only; createdBy and createdAt are immutable;
+      // the result must still pass field and type validation.
+      allow update: if isOwner()
+        && hasExactFields(request.resource.data)
+        && hasValidContent(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // DELETE: owner only. (No delete UI in the app yet.)
+      allow delete: if isOwner();
+    }
+
+    // Everything else (other collections, subcollections of study-notes,
+    // the database root) is denied. Firestore already denies by default;
+    // this rule makes the intent explicit.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

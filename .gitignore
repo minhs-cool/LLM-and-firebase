@@ -1,0 +1,5 @@
+# Local API configuration
+.env
+.env.*
+!.env.example
+config.js

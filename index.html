@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <div id="auth-loading" class="auth-screen" role="status" aria-live="polite">
+      <p id="auth-loading-message" class="auth-loading-message">Checking your sign-in status...</p>
+    </div>
+    <noscript><style>#auth-loading { display: none; }</style>This app needs JavaScript enabled.</noscript>
+
+    <div id="login-overlay" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+      <div class="login-card">
+        <h2 id="login-title" class="login-title">Welcome to AI Study App</h2>
+        <p class="login-text">Sign in to use your study assistant.</p>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+        <button id="google-sign-in-button" class="google-sign-in-button" type="button">Sign in with Google</button>
+      </div>
+    </div>
+
+    <div id="app-shell" class="app-shell" hidden>
+    <!-- Header -->
+    <header id="app-header" class="app-header">
+      <h1 id="app-title" class="app-title">AI Study App</h1>
+      <div id="auth-controls" class="auth-controls">
+        <span id="user-name" class="user-name"></span>
+        <button id="auth-toggle-button" class="auth-toggle-button" type="button">Log Out</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main" class="app-main">
+      <!-- Question Section -->
+      <section id="question-section" class="question-section" aria-labelledby="question-section-title">
+        <h2 id="question-section-title" class="section-title">Question Section</h2>
+        <form id="question-form" class="question-form">
+          <label id="question-input-label" class="question-input-label" for="question-input">Your question</label>
+          <textarea id="question-input" class="question-input" name="question" rows="3" placeholder="Enter your question..."></textarea>
+          <button id="ask-ai-button" class="ask-ai-button" type="submit">Ask AI</button>
+        </form>
+      </section>
+
+      <!-- Response Section -->
+      <section id="response-section" class="response-section" aria-labelledby="response-section-title">
+        <h2 id="response-section-title" class="section-title">Response Section</h2>
+        <p id="response-error" class="response-error error-message" role="alert" hidden></p>
+        <div id="response-output" class="response-output" aria-live="polite">
+          <p id="response-placeholder" class="response-placeholder">AI response appears here</p>
+        </div>
+        <button id="save-note-button" class="save-note-button" type="button" aria-disabled="true">Save</button>
+        <p id="create-status-msg" class="status-msg create-status-msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Note History -->
+      <section id="note-history-section" class="note-history-section" aria-labelledby="note-history-title">
+        <div id="note-history-header" class="note-history-header">
+          <h2 id="note-history-title" class="section-title">Note History</h2>
+          <button id="load-notes-button" class="load-notes-button" type="button">Load</button>
+        </div>
+        <p id="read-status-msg" class="status-msg read-status-msg" role="status" aria-live="polite"></p>
+        <div id="note-history-list" class="note-history-list">
+          <p id="note-history-placeholder" class="note-history-placeholder">Saved questions and answers</p>
+        </div>
+      </section>
+    </main>
+    </div>
+    <script>
+      window.setTimeout(() => {
+        if (!document.querySelector("#auth-loading").hidden) {
+          document.querySelector("#auth-loading-message").textContent = "This is taking longer than expected. Check your connection and reload the page. If you opened the file directly, run it from http://localhost or http://127.0.0.1 instead.";
+        }
+      }, 10000);
+    </script>
+  </body>
+</html>
