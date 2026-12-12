@@ -19,3 +19,13 @@ After a complete AI answer finishes, select Save to store that question and answ
 Firestore may keep a save pending while offline. After 15 seconds the status explains this; reconnect to let it finish. Logging out clears the local session and ignores late results, but cannot cancel a queued database write belonging to the original account.
 
 Run `node scripts/firestore.test.cjs` for mocked Save/Load regression checks, including account isolation, late results, incomplete answers, duplicate prevention, and safe text rendering. Live rules, persistence across refresh, and two-account isolation still need verification against Firebase after publishing the rules.
+
+## CI and Vercel deployment
+
+GitHub Actions runs `.github/workflows/ci.yml` on pushes to `main`, pull requests targeting `main`, and manual runs. The `Test and build` job runs the authentication and Firestore regression tests, builds with a placeholder API key, and checks the generated files. No GitHub secrets or dependency installation are needed.
+
+`vercel.json` configures Vercel to run both test suites before building and serving `dist/`. A failed test stops that deployment. Configure `OPENROUTER_API_KEY` in Vercel for Production and, if needed, Preview. The generated browser configuration exposes this key to visitors; this remains a demo until API access moves to an authenticated backend.
+
+After the first successful GitHub Actions run, protect `main` in GitHub Settings > Branches: require pull requests, require the `Test and build` status check, require branches to be up to date, and prevent bypassing the rules. Future changes should use a feature branch and pull request. Vercel's Git integration deploys previews and production independently of Actions; the tests in its build command enforce the deployment gate.
+
+These tests use mocked services. They do not verify live Google sign-in, deployed Firestore rules, or real OpenRouter responses.
